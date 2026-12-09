@@ -71,6 +71,37 @@ const App = () => {
     '台南永龍建設V&A5 杜公館', 
     '林口-MITSUI OUTLET PARK 饗麻饗辣PLUS'
   ];
+  // V2.6：各專案的開工／預計完工日期（全公司共用，選專案時自動帶入）
+  // 格式 'YYYY-MM-DD'；留空 '' 代表尚未設定，會改用這台裝置上次為該專案填的日期
+  const projectDates = {
+    '高雄lala-20240雛菊見-2026-NO.1': { startDate: '', endDate: '' },
+    '台南好瀚安平實品屋與接待中心-2026-NO.02': { startDate: '', endDate: '' },
+    '台中焼肉ショジョYakiniku SHOJO 公益店': { startDate: '', endDate: '' },
+    '台中焼肉ショジョYakiniku SHOJO 洲際店': { startDate: '', endDate: '' },
+    '台南永龍建設V&A5 杜公館': { startDate: '', endDate: '' },
+    '林口-MITSUI OUTLET PARK 饗麻饗辣PLUS': { startDate: '', endDate: '' }
+  };
+  const PROJECT_DATES_KEY = 'projectDates_v1';
+  const readSavedProjectDates = () => {
+    try { return JSON.parse(localStorage.getItem(PROJECT_DATES_KEY)) || {}; } catch (e) { return {}; }
+  };
+  // 這台裝置記住的日期優先，其次是上面的共用設定
+  const getProjectDates = (name) => {
+    const saved = readSavedProjectDates()[name] || {};
+    const preset = projectDates[name] || {};
+    return {
+      startDate: saved.startDate || preset.startDate || '',
+      endDate: saved.endDate || preset.endDate || ''
+    };
+  };
+  const rememberProjectDate = (name, field, value) => {
+    try {
+      const all = readSavedProjectDates();
+      all[name] = { ...(all[name] || {}), [field]: value };
+      localStorage.setItem(PROJECT_DATES_KEY, JSON.stringify(all));
+    } catch (e) { /* 存不了就算了，不影響填寫 */ }
+  };
+
   const authorOptions = ['鄭秉宏', '許晏瑜', '郭畯豪', '蘇盈圲', '劉彥伶'];
   const weatherOptions = ['晴', '陰', '雨', '颱風'];
 
@@ -189,7 +220,7 @@ const App = () => {
     if (isPrintMode) {
       document.title = `${formData.projectName}-${formData.date}`;
     } else {
-      document.title = "施工日誌 App V2.5";
+      document.title = "施工日誌 App V2.6";
     }
   }, [isPrintMode, formData.projectName, formData.date]);
 
@@ -281,6 +312,23 @@ const App = () => {
     }
   };
   const handleInputChange = (e) => setFormData(p => ({ ...p, [e.target.name]: e.target.value }));
+  // 選專案時自動帶入該專案的開工／預計完工日期
+  const handleProjectChange = (e) => {
+    const name = e.target.value;
+    const dates = getProjectDates(name);
+    setFormData(p => ({
+      ...p,
+      projectName: name,
+      ...(dates.startDate ? { startDate: dates.startDate } : {}),
+      ...(dates.endDate ? { endDate: dates.endDate } : {})
+    }));
+  };
+  // 改開工／完工日期時，記住是哪個專案的
+  const handleProjectDateChange = (e) => {
+    const { name, value } = e.target;
+    rememberProjectDate(formData.projectName, name, value);
+    setFormData(p => ({ ...p, [name]: value }));
+  };
   const handleManpowerChange = (id, f, v) => setFormData(p => ({ ...p, manpower: p.manpower.map(m => m.id === id ? { ...m, [f]: v } : m) }));
   const addManpowerRow = () => setFormData(p => ({ ...p, manpower: [...p.manpower, { id: Date.now(), type: '', payer: 'ours', count: 1, overtimeCount: 0, note: '' }] }));
   const removeManpowerRow = (id) => setFormData(p => ({ ...p, manpower: p.manpower.filter(m => m.id !== id) }));
@@ -589,7 +637,7 @@ ${formData.engineeringReview || '無'}
       <div className={`mx-auto bg-white shadow-xl rounded-xl border border-gray-200 transition-all ${splitView ? 'max-w-[1600px]' : 'max-w-4xl'}`}>
         <div className="bg-slate-800 text-white p-6 flex justify-between items-center">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2"><ClipboardList className="w-6 h-6" /> 施工日誌 V2.5</h1>
+            <h1 className="text-2xl font-bold flex items-center gap-2"><ClipboardList className="w-6 h-6" /> 施工日誌 V2.6</h1>
             <div className="flex items-center gap-2 mt-1 text-xs">
               {saveStatus === 'saved' && <span className="bg-green-500 px-2 py-0.5 rounded text-white flex gap-1"><Save className="w-3 h-3"/> 已儲存</span>}
               {saveStatus === 'error' && <span className="bg-red-500 px-2 py-0.5 rounded text-white">錯誤</span>}
@@ -613,7 +661,7 @@ ${formData.engineeringReview || '無'}
                 <section className="space-y-4">
                   <h3 className="text-lg font-semibold flex gap-2 border-b pb-2"><FileText className="w-5 h-5 text-blue-500"/> 基本資訊</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div><label className="block text-sm text-gray-600 mb-1">專案名稱</label><select name="projectName" value={formData.projectName} onChange={handleInputChange} className="w-full border rounded p-2 bg-white">{projectOptions.map(o=><option key={o} value={o}>{o}</option>)}</select></div>
+                    <div><label className="block text-sm text-gray-600 mb-1">專案名稱</label><select name="projectName" value={formData.projectName} onChange={handleProjectChange} className="w-full border rounded p-2 bg-white">{projectOptions.map(o=><option key={o} value={o}>{o}</option>)}</select></div>
                     <div><label className="block text-sm text-gray-600 mb-1">填表人</label><select name="author" value={formData.author} onChange={handleInputChange} className="w-full border rounded p-2 bg-white">{authorOptions.map(o=><option key={o} value={o}>{o}</option>)}</select></div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
@@ -621,7 +669,7 @@ ${formData.engineeringReview || '無'}
                       <label className="block text-sm text-gray-600 mb-1">
                         開工日期 <span className={getDayOfWeekInfo(formData.startDate).isWeekend ? "text-red-600 font-bold" : "text-gray-500"}>{getDayOfWeekInfo(formData.startDate).text}</span>
                       </label>
-                      <input type="date" name="startDate" value={formData.startDate} onChange={handleInputChange} className="w-full border rounded p-2" />
+                      <input type="date" name="startDate" value={formData.startDate} onChange={handleProjectDateChange} className="w-full border rounded p-2" />
                     </div>
                     <div>
                       <label className="block text-sm text-gray-600 mb-1">
@@ -631,7 +679,7 @@ ${formData.engineeringReview || '無'}
                     </div>
                     <div className="bg-blue-50 p-2 rounded-lg"><label className="block text-sm font-bold text-blue-700 mb-1">施工天數 (自動計算)</label><input type="number" name="dayCount" value={formData.dayCount} onChange={handleInputChange} className="w-full border border-blue-200 rounded p-2 font-bold text-blue-800" /></div>
                     <div><label className="block text-sm text-gray-600 mb-1">天氣</label><select name="weather" value={formData.weather} onChange={handleInputChange} className="w-full border rounded p-2 bg-white">{weatherOptions.map(o=><option key={o} value={o}>{o}</option>)}</select></div>
-                    <div><label className="block text-sm text-gray-600 mb-1">預計完工</label><input type="date" name="endDate" value={formData.endDate} onChange={handleInputChange} className="w-full border rounded p-2" /></div>
+                    <div><label className="block text-sm text-gray-600 mb-1">預計完工</label><input type="date" name="endDate" value={formData.endDate} onChange={handleProjectDateChange} className="w-full border rounded p-2" /></div>
                     <div><label className="block text-sm text-gray-600 mb-1">施工地點</label><input type="text" name="location" value={formData.location} onChange={handleInputChange} className="w-full border rounded p-2" /></div>
                   </div>
                 </section>
