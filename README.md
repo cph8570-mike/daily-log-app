@@ -1,5 +1,8 @@
 # React + Vite
 
+> 中文使用說明請看 [使用說明.md](./使用說明.md)
+
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

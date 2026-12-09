@@ -4,7 +4,7 @@ import {
   Users, 
   Hammer, 
   FileText,
-D  Image as ImageIcon,
+  Image as ImageIcon,
   CheckSquare,
   AlertCircle,
   ShieldCheck,
