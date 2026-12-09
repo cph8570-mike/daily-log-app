@@ -638,27 +638,27 @@ ${formData.engineeringReview || '無'}
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 font-sans text-gray-800">
+    <div className="min-h-screen bg-gray-50 p-2 sm:p-4 font-sans text-gray-800">
       <div className={`mx-auto bg-white shadow-xl rounded-xl border border-gray-200 transition-all ${splitView ? 'max-w-[1600px]' : 'max-w-4xl'}`}>
-        <div className="bg-slate-800 text-white p-6 flex justify-between items-center">
-          <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2"><ClipboardList className="w-6 h-6" /> 施工日誌 V2.6</h1>
+        <div className="bg-slate-800 text-white p-4 sm:p-6 flex flex-wrap justify-between items-center gap-3">
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-2xl font-bold flex items-center gap-2 whitespace-nowrap"><ClipboardList className="w-6 h-6 shrink-0" /> 施工日誌 V2.6</h1>
             <div className="flex items-center gap-2 mt-1 text-xs">
               {saveStatus === 'saved' && <span className="bg-green-500 px-2 py-0.5 rounded text-white flex gap-1"><Save className="w-3 h-3"/> 已儲存</span>}
               {saveStatus === 'error' && <span className="bg-red-500 px-2 py-0.5 rounded text-white">錯誤</span>}
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 shrink-0">
             <button onClick={() => setSplitView(!splitView)} className="hidden lg:flex px-3 py-2 bg-slate-700 rounded text-slate-300 hover:bg-slate-600 gap-1 text-sm">{splitView ? <Minimize2 className="w-4 h-4"/> : <Maximize2 className="w-4 h-4"/>} 切換</button>
-            <button onClick={handleReset} className="px-3 py-2 bg-red-800 text-red-100 rounded hover:bg-red-700 gap-1 flex text-sm"><RotateCcw className="w-4 h-4"/> 重置</button>
+            <button onClick={handleReset} className="px-3 py-2 bg-red-800 text-red-100 rounded hover:bg-red-700 gap-1 flex items-center whitespace-nowrap text-sm"><RotateCcw className="w-4 h-4"/> 重置</button>
             <div className="lg:hidden flex gap-2">
-              <button onClick={() => setActiveTab('edit')} className={`px-3 py-2 rounded text-sm ${activeTab==='edit'?'bg-blue-600 text-white':'bg-slate-700 text-slate-300'}`}>編輯</button>
-              <button onClick={() => setActiveTab('preview')} className={`px-3 py-2 rounded text-sm ${activeTab==='preview'?'bg-blue-600 text-white':'bg-slate-700 text-slate-300'}`}>預覽</button>
+              <button onClick={() => setActiveTab('edit')} className={`px-3 py-2 rounded text-sm whitespace-nowrap ${activeTab==='edit'?'bg-blue-600 text-white':'bg-slate-700 text-slate-300'}`}>編輯</button>
+              <button onClick={() => setActiveTab('preview')} className={`px-3 py-2 rounded text-sm whitespace-nowrap ${activeTab==='preview'?'bg-blue-600 text-white':'bg-slate-700 text-slate-300'}`}>預覽</button>
             </div>
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <div className={`flex gap-8 ${splitView ? 'flex-row' : 'flex-col'}`}>
             {/* Editor */}
             <div className={`flex-1 ${(!splitView && activeTab === 'preview') ? 'hidden' : 'block'}`}>
@@ -669,7 +669,7 @@ ${formData.engineeringReview || '無'}
                     <div><label className="block text-sm text-gray-600 mb-1">專案名稱</label><select name="projectName" value={formData.projectName} onChange={handleProjectChange} className="w-full border rounded p-2 bg-white">{projectOptions.map(o=><option key={o} value={o}>{o}</option>)}</select></div>
                     <div><label className="block text-sm text-gray-600 mb-1">填表人</label><select name="author" value={formData.author} onChange={handleInputChange} className="w-full border rounded p-2 bg-white">{authorOptions.map(o=><option key={o} value={o}>{o}</option>)}</select></div>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4 [&>*]:min-w-0">
                     <div>
                       <label className="block text-sm text-gray-600 mb-1">
                         開工日期 <span className={getDayOfWeekInfo(formData.startDate).isWeekend ? "text-red-600 font-bold" : "text-gray-500"}>{getDayOfWeekInfo(formData.startDate).text}</span>
