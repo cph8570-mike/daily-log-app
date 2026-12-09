@@ -68,7 +68,6 @@ const App = () => {
     '台南好瀚安平實品屋與接待中心-2026-NO.02', 
     '台中焼肉ショジョYakiniku SHOJO 公益店', 
     '台中焼肉ショジョYakiniku SHOJO 洲際店', 
-    '台南永龍建設V&A5 杜公館', 
     '林口-MITSUI OUTLET PARK 饗麻饗辣PLUS'
   ];
   // V2.6：各專案的開工／預計完工日期（全公司共用，選專案時自動帶入）
@@ -78,7 +77,6 @@ const App = () => {
     '台南好瀚安平實品屋與接待中心-2026-NO.02': { startDate: '', endDate: '' },
     '台中焼肉ショジョYakiniku SHOJO 公益店': { startDate: '', endDate: '' },
     '台中焼肉ショジョYakiniku SHOJO 洲際店': { startDate: '', endDate: '' },
-    '台南永龍建設V&A5 杜公館': { startDate: '', endDate: '' },
     '林口-MITSUI OUTLET PARK 饗麻饗辣PLUS': { startDate: '', endDate: '' }
   };
   const PROJECT_DATES_KEY = 'projectDates_v1';
@@ -134,6 +132,13 @@ const App = () => {
         const parsedData = JSON.parse(savedData);
         if (!parsedData.ownerSignature) parsedData.ownerSignature = null;
         if (typeof parsedData.enableOvertimeSplit === 'undefined') parsedData.enableOvertimeSplit = false;
+        // 上次選的專案已從選單移除（例如中止的案子）時，改回第一個專案
+        if (!projectOptions.includes(parsedData.projectName)) {
+          parsedData.projectName = projectOptions[0];
+          const d = getProjectDates(projectOptions[0]);
+          if (d.startDate) parsedData.startDate = d.startDate;
+          if (d.endDate) parsedData.endDate = d.endDate;
+        }
         if (parsedData.manpower) {
           parsedData.manpower = parsedData.manpower.map(m => ({
             payer: 'ours',
