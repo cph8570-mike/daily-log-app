@@ -107,8 +107,8 @@ const App = () => {
     projectName: projectOptions[0],
     author: authorOptions[0],
     date: new Date().toISOString().slice(0, 10),
-    startDate: new Date().toISOString().slice(0, 10),
-    endDate: '2026-12-31',
+    startDate: getProjectDates(projectOptions[0]).startDate || new Date().toISOString().slice(0, 10),
+    endDate: getProjectDates(projectOptions[0]).endDate || '2026-12-31',
     dayCount: '1',
     weather: weatherOptions[0],
     location: '現場',
@@ -135,10 +135,11 @@ const App = () => {
         // 上次選的專案已從選單移除（例如中止的案子）時，改回第一個專案
         if (!projectOptions.includes(parsedData.projectName)) {
           parsedData.projectName = projectOptions[0];
-          const d = getProjectDates(projectOptions[0]);
-          if (d.startDate) parsedData.startDate = d.startDate;
-          if (d.endDate) parsedData.endDate = d.endDate;
         }
+        // 每次開啟都帶入目前專案的開工／預計完工日期（不必重新切換專案）
+        const d = getProjectDates(parsedData.projectName);
+        if (d.startDate) parsedData.startDate = d.startDate;
+        if (d.endDate) parsedData.endDate = d.endDate;
         if (parsedData.manpower) {
           parsedData.manpower = parsedData.manpower.map(m => ({
             payer: 'ours',
