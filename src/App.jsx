@@ -73,7 +73,7 @@ const App = () => {
   // V2.6：各專案的開工／預計完工日期（全公司共用，選專案時自動帶入）
   // 格式 'YYYY-MM-DD'；留空 '' 代表尚未設定，會改用這台裝置上次為該專案填的日期
   const projectDates = {
-    '高雄lala-20240雛菊見-2026-NO.1': { startDate: '2025-10-20', endDate: '2027-02-15' },
+    '高雄lala-20240雛菊見-2026-NO.1': { startDate: '2026-10-20', endDate: '2027-02-15' },
     '台南好瀚安平實品屋與接待中心-2026-NO.02': { startDate: '', endDate: '' },
     '台中焼肉ショジョYakiniku SHOJO 公益店': { startDate: '', endDate: '' },
     '台中焼肉ショジョYakiniku SHOJO 洲際店': { startDate: '', endDate: '' },
