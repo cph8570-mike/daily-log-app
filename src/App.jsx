@@ -79,7 +79,7 @@ const App = () => {
     '台中焼肉ショジョYakiniku SHOJO 公益店': { startDate: '', endDate: '' },
     '台中焼肉ショジョYakiniku SHOJO 洲際店': { startDate: '', endDate: '' },
     '林口-MITSUI OUTLET PARK 饗麻饗辣PLUS': { startDate: '', endDate: '' },
-    '高雄義鼎不動產新辦公室': { startDate: '2026-12-21', endDate: '' }
+    '高雄義鼎不動產新辦公室': { startDate: '2026-12-21', endDate: '2027-02-28' }
   };
   const PROJECT_DATES_KEY = 'projectDates_v1';
   const readSavedProjectDates = () => {
