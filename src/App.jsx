@@ -69,7 +69,7 @@ const App = () => {
     '台中焼肉ショジョYakiniku SHOJO 公益店', 
     '台中焼肉ショジョYakiniku SHOJO 洲際店', 
     '林口-MITSUI OUTLET PARK 饗麻饗辣PLUS',
-    '義鼎不動產高雄分公司'
+    '高雄義鼎不動產新辦公室'
   ];
   // V2.6：各專案的開工／預計完工日期（全公司共用，選專案時自動帶入）
   // 格式 'YYYY-MM-DD'；留空 '' 代表尚未設定，會改用這台裝置上次為該專案填的日期
@@ -79,7 +79,7 @@ const App = () => {
     '台中焼肉ショジョYakiniku SHOJO 公益店': { startDate: '', endDate: '' },
     '台中焼肉ショジョYakiniku SHOJO 洲際店': { startDate: '', endDate: '' },
     '林口-MITSUI OUTLET PARK 饗麻饗辣PLUS': { startDate: '', endDate: '' },
-    '義鼎不動產高雄分公司': { startDate: '', endDate: '' }
+    '高雄義鼎不動產新辦公室': { startDate: '2026-12-21', endDate: '' }
   };
   const PROJECT_DATES_KEY = 'projectDates_v1';
   const readSavedProjectDates = () => {
