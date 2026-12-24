@@ -116,12 +116,11 @@ const App = () => {
     location: '現場',
     enableOvertimeSplit: false, // V2.5 新增：預設關閉「賣場加班/分包模式」，一般工地不受干擾
     manpower: [
-      { id: 1, type: '木工', payer: 'ours', count: 2, overtimeCount: 0, note: '1. 天花板封板\n2. 窗簾盒製作' },
-      { id: 2, type: '水電', payer: 'ours', count: 1, overtimeCount: 0, note: '新增插座拉線' }
+      { id: 1, type: '', payer: 'ours', count: 0, overtimeCount: 0, note: '' }
     ],
-    planTomorrow: '1. 客廳天花板封板\n2. 油漆進場批土\n3. 清運廢料',
-    ownerInstructions: '1. 主臥窗簾盒深度確認需達 25cm\n2. 玄關燈具要改用 4000K 色溫',
-    engineeringReview: '1. 廚房排水管路徑與系統櫃圖面有衝突，需盡快確認\n2. 現場垃圾堆積稍多，明日安排清運',
+    planTomorrow: '',
+    ownerInstructions: '',
+    engineeringReview: '',
     photos: [], 
     siteChecks: { cleanliness: false, doorsClosed: false, powerOff: false },
     ownerSignature: null 
@@ -786,11 +785,11 @@ ${formData.engineeringReview || '無'}
 
                 <section className="space-y-4">
                   <h3 className="text-lg font-semibold border-b pb-2 flex gap-2"><Hammer className="w-5 h-5 text-blue-500"/> 進度與檢討</h3>
-                  <div><label className="block text-sm text-gray-600 mb-1">明日預定</label><textarea name="planTomorrow" value={formData.planTomorrow} onChange={handleInputChange} className="w-full border rounded p-2" rows="3"/></div>
-                  <div><label className="block text-sm text-gray-600 mb-1">業主交辦</label><textarea name="ownerInstructions" value={formData.ownerInstructions} onChange={handleInputChange} className="w-full border rounded p-2 bg-blue-50" rows="3"/></div>
+                  <div><label className="block text-sm text-gray-600 mb-1">明日預定</label><textarea name="planTomorrow" placeholder="例如：客廳天花板封板" value={formData.planTomorrow} onChange={handleInputChange} className="w-full border rounded p-2" rows="3"/></div>
+                  <div><label className="block text-sm text-gray-600 mb-1">業主交辦</label><textarea name="ownerInstructions" placeholder="例如：玄關燈具色溫確認" value={formData.ownerInstructions} onChange={handleInputChange} className="w-full border rounded p-2 bg-blue-50" rows="3"/></div>
                   <div>
                     <div className="flex justify-between mb-1"><label className="text-sm text-red-600 flex gap-1"><AlertCircle className="w-4 h-4"/> 工程檢討</label><button onClick={handleAiPolishReview} disabled={aiLoading.review} className="text-xs bg-purple-500 text-white px-2 py-1 rounded flex gap-1">{aiLoading.review ? <Loader2 className="w-3 h-3 animate-spin"/> : <Sparkles className="w-3 h-3"/>} AI 潤飾</button></div>
-                    <textarea name="engineeringReview" value={formData.engineeringReview} onChange={handleInputChange} className="w-full border rounded p-2 bg-red-50" rows="3"/>
+                    <textarea name="engineeringReview" placeholder="例如：管線與系統櫃圖面衝突，需確認" value={formData.engineeringReview} onChange={handleInputChange} className="w-full border rounded p-2 bg-red-50" rows="3"/>
                   </div>
                 </section>
 
